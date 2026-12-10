@@ -1,0 +1,213 @@
+[
+  {
+    "slug": "apk-resi-kurir-undangan-digital",
+    "kategori": "Lampiran Berbahaya",
+    "tanggal": "2026-11-28",
+    "judul": "Modus File APK Resi Kurir dan Undangan Digital Kembali Marak di WhatsApp",
+    "judulPendek": "Waspada File APK Berkedok Resi Kurir, Tagihan BPJS, dan Undangan Pernikahan",
+    "ringkasan": "Pelaku mengirim dokumen berekstensi .apk lewat WhatsApp. Jika dipasang, aplikasi meminta izin akses SMS sehingga kode OTP perbankan dapat disalahgunakan.",
+    "sumber": "Portal Resmi Komdigi",
+    "sumberUrl": "https://www.komdigi.go.id",
+    "sorotan": true,
+    "cara": "File berekstensi .apk adalah paket aplikasi Android, bukan gambar atau dokumen PDF. Pelaku mengubah ikon dan nama file agar tampak seperti resi paket atau undangan, lalu memancing rasa penasaran atau kepanikan penerima agar segera membukanya.",
+    "tanda": [
+      "Pengirim tidak menyebutkan nama penerima secara jelas dan langsung mengirim file.",
+      "Nama lampiran berakhiran .apk, .exe, atau arsip terenkripsi yang meminta instalasi.",
+      "Ponsel memunculkan peringatan izin memasang aplikasi dari sumber tidak dikenal."
+    ],
+    "pencegahan": [
+      "Jangan pernah mengunduh atau memasang file .apk dari pesan WhatsApp.",
+      "Cek resi pengiriman hanya melalui situs atau aplikasi resmi jasa ekspedisi.",
+      "Aktifkan fitur Play Protect di Google Play Store dan matikan izin instalasi dari sumber tidak dikenal."
+    ],
+    "tindakan": [
+      "Segera matikan koneksi internet (aktifkan Mode Pesawat) pada ponsel.",
+      "Hubungi call center resmi bank melalui telepon lain untuk memblokir sementara rekening dan mobile banking.",
+      "Hapus aplikasi mencurigakan atau lakukan reset pabrik setelah mencadangkan data penting, lalu ganti seluruh kata sandi.",
+      "Laporkan kejadian ke Indonesia Anti-Scam Centre (IASC OJK)."
+    ]
+  },
+  {
+    "slug": "cs-bank-palsu-minta-otp",
+    "kategori": "Perbankan",
+    "tanggal": "2026-11-27",
+    "judul": "Akun Layanan Pelanggan Bank Palsu di Media Sosial Meminta Kode OTP",
+    "ringkasan": "Pelaku membalas keluhan nasabah di kolom komentar dengan akun menyerupai bank resmi, lalu mengarahkan korban ke tautan pengisian data kartu.",
+    "sumber": "OJK",
+    "sumberUrl": "https://www.ojk.go.id",
+    "sorotan": false,
+    "cara": "Pelaku memantau unggahan nasabah yang mengeluh, lalu membalas lebih dulu memakai akun dengan nama dan logo mirip bank. Korban diarahkan ke tautan atau nomor pribadi untuk memverifikasi data, kemudian diminta menyebutkan kode OTP.",
+    "tanda": [
+      "Akun tidak memiliki tanda verifikasi resmi dan baru dibuat.",
+      "Pelaku meminta pindah ke chat pribadi atau membuka tautan singkat.",
+      "Diminta menyebutkan OTP, PIN, atau nomor kartu lengkap."
+    ],
+    "pencegahan": [
+      "Gunakan hanya kanal resmi bank yang tercantum di aplikasi atau kartu.",
+      "Jangan pernah membagikan OTP, PIN, atau CVV kepada siapa pun, termasuk yang mengaku petugas bank.",
+      "Laporkan akun palsu melalui fitur lapor di platform media sosial."
+    ],
+    "tindakan": [
+      "Hubungi call center resmi bank dan minta pemblokiran kartu atau akun.",
+      "Ganti PIN dan kata sandi mobile banking.",
+      "Simpan bukti percakapan dan tangkapan layar akun pelaku.",
+      "Laporkan ke IASC OJK."
+    ]
+  },
+  {
+    "slug": "pembeli-palsu-bukti-transfer-editan",
+    "kategori": "Marketplace",
+    "tanggal": "2026-11-24",
+    "judul": "Modus Pembeli Mengajak Transaksi di Luar Aplikasi dengan Bukti Transfer Editan",
+    "ringkasan": "Pelaku membujuk penjual UMKM untuk mengirim barang terlebih dahulu dengan menunjukkan bukti transfer palsu, lalu menghilang setelah barang dikirim.",
+    "sumber": "Siber Polri",
+    "sumberUrl": "https://patrolisiber.id",
+    "sorotan": false,
+    "cara": "Pelaku berpura-pura menjadi pembeli, menawar cepat, lalu mengajak pindah ke chat pribadi. Ia mengirim tangkapan layar transfer yang sudah diedit dan menekan penjual agar segera mengirim barang.",
+    "tanda": [
+      "Pembeli menolak membayar lewat sistem pembayaran marketplace.",
+      "Bukti transfer berupa gambar, bukan notifikasi saldo masuk.",
+      "Pembeli mendesak barang dikirim hari itu juga."
+    ],
+    "pencegahan": [
+      "Selalu cek mutasi rekening, bukan hanya bukti gambar.",
+      "Gunakan fitur pembayaran dan rekening bersama dari marketplace.",
+      "Jangan kirim barang sebelum dana benar-benar masuk."
+    ],
+    "tindakan": [
+      "Tahan pengiriman jika belum dikirim, atau minta kurir menghentikan paket.",
+      "Kumpulkan percakapan, bukti transfer palsu, dan data pembeli.",
+      "Laporkan ke marketplace dan ke IASC OJK jika melibatkan rekening bank."
+    ]
+  },
+  {
+    "slug": "grup-telegram-like-subscribe-deposit",
+    "kategori": "Investasi",
+    "tanggal": "2026-11-22",
+    "judul": "Grup Telegram Misi Like dan Subscribe Berujung Deposit Berantai",
+    "ringkasan": "Korban awalnya diberi imbalan kecil agar percaya, lalu diminta menyetor dana lebih besar untuk membuka kontrol berikutnya.",
+    "sumber": "Satgas PASTI",
+    "sumberUrl": "https://www.ojk.go.id",
+    "sorotan": false,
+    "cara": "Korban diundang ke grup dan diberi tugas ringan dengan bayaran kecil yang benar-benar dibayar. Setelah percaya, korban diminta deposit untuk naik level dengan janji komisi lebih besar, lalu dana tidak bisa ditarik.",
+    "tanda": [
+      "Tugas mudah dengan imbalan tidak masuk akal.",
+      "Diminta menyetor uang untuk membuka tugas berikutnya.",
+      "Penarikan dana selalu ditunda dengan biaya tambahan."
+    ],
+    "pencegahan": [
+      "Anggap tawaran penghasilan mudah dari orang tak dikenal sebagai risiko tinggi.",
+      "Cek legalitas penyelenggara di kanal resmi OJK.",
+      "Jangan menyetor uang demi mendapat pekerjaan atau komisi."
+    ],
+    "tindakan": [
+      "Berhenti menyetor dan jangan membayar biaya penarikan.",
+      "Simpan bukti transfer, akun, dan percakapan grup.",
+      "Laporkan ke IASC OJK dan kanal pengaduan platform."
+    ]
+  },
+  {
+    "slug": "tautan-palsu-beasiswa-minta-ktp",
+    "kategori": "Phishing",
+    "tanggal": "2026-11-19",
+    "judul": "Tautan Palsu Pengumuman Beasiswa Meminta Foto KTP dan Kartu ATM",
+    "ringkasan": "Situs tiruan kampus dan kementerian menyasar mahasiswa baru melalui pesan berantai grup angkatan.",
+    "sumber": "Kemendikbudristek",
+    "sumberUrl": "https://www.kemdikbud.go.id",
+    "sorotan": false,
+    "cara": "Pesan berantai mengabarkan pengumuman beasiswa dengan tautan ke formulir. Formulir meminta foto KTP, kartu ATM, dan data rekening yang kemudian dipakai untuk mengambil alih akun atau pinjaman online.",
+    "tanda": [
+      "Alamat situs tidak berakhiran domain resmi seperti .go.id atau .ac.id.",
+      "Formulir meminta foto kartu ATM atau PIN.",
+      "Ada batas waktu sangat singkat untuk mengisi."
+    ],
+    "pencegahan": [
+      "Buka pengumuman hanya dari situs resmi yang diketik sendiri.",
+      "Jangan unggah foto kartu ATM ke formulir mana pun.",
+      "Konfirmasi ke bagian kemahasiswaan sebelum mengisi."
+    ],
+    "tindakan": [
+      "Hubungi bank untuk memblokir kartu jika data kartu terkirim.",
+      "Ganti kata sandi email dan akun yang terhubung.",
+      "Waspadai pinjaman atas nama sendiri dan laporkan ke IASC OJK."
+    ]
+  },
+  {
+    "slug": "pengambilalihan-akun-whatsapp-kode-6-digit",
+    "kategori": "WhatsApp",
+    "tanggal": "2026-11-16",
+    "judul": "Penipuan Pengambilalihan Akun WhatsApp Lewat Kode Verifikasi 6 Digit",
+    "ringkasan": "Pelaku berpura-pura salah kirim kode verifikasi dan meminta korban membacakannya kembali.",
+    "sumber": "Komdigi",
+    "sumberUrl": "https://www.komdigi.go.id",
+    "sorotan": false,
+    "cara": "Pelaku mencoba masuk ke akun korban sehingga WhatsApp mengirim kode enam digit ke nomor korban. Ia lalu menghubungi korban dengan alasan salah kirim dan meminta kode itu, kemudian menguasai akun untuk menipu kontak korban.",
+    "tanda": [
+      "Orang tak dikenal meminta kode yang baru masuk ke ponsel Anda.",
+      "Pesan terasa mendesak dan penuh permohonan maaf.",
+      "Anda menerima SMS kode verifikasi tanpa meminta."
+    ],
+    "pencegahan": [
+      "Jangan bagikan kode verifikasi kepada siapa pun.",
+      "Aktifkan verifikasi dua langkah di WhatsApp.",
+      "Abaikan permintaan kode dari orang yang mengaku salah kirim."
+    ],
+    "tindakan": [
+      "Login ulang dengan nomor Anda dan aktifkan verifikasi dua langkah.",
+      "Beri tahu kontak bahwa akun sempat diambil alih.",
+      "Hubungi dukungan WhatsApp jika akun tidak bisa dipulihkan."
+    ]
+  },
+  {
+    "slug": "tawaran-kerja-paruh-waktu-review-produk",
+    "kategori": "Lowongan Kerja Palsu",
+    "tanggal": "2026-11-10",
+    "judul": "Tawaran Kerja Paruh Waktu Berkedok Review Produk Online",
+    "ringkasan": "Pencari kerja diminta mendaftar lewat situs tidak resmi dan membayar biaya aktivasi akun.",
+    "sumber": "Kemnaker",
+    "sumberUrl": "https://kemnaker.go.id",
+    "sorotan": false,
+    "cara": "Korban dihubungi lewat pesan singkat tentang pekerjaan sampingan menilai produk dengan bayaran per tugas. Setelah beberapa tugas, korban diminta menyetor dana agar akun aktif atau tugas dilanjutkan.",
+    "tanda": [
+      "Perekrut menghubungi lebih dulu lewat nomor pribadi.",
+      "Gaji tinggi untuk pekerjaan sangat ringan.",
+      "Ada biaya pendaftaran, aktivasi, atau deposit."
+    ],
+    "pencegahan": [
+      "Perusahaan sah tidak memungut biaya dari pelamar.",
+      "Verifikasi perusahaan lewat situs resmi atau kanal pemerintah.",
+      "Jangan mengirim dokumen pribadi sebelum identitas perusahaan jelas."
+    ],
+    "tindakan": [
+      "Hentikan setoran dan putus komunikasi.",
+      "Simpan bukti pembayaran dan percakapan.",
+      "Laporkan ke IASC OJK dan platform tempat tawaran muncul."
+    ]
+  },
+  {
+    "slug": "kloning-suara-ai-keluarga-darurat",
+    "kategori": "Penipuan Berbasis AI",
+    "tanggal": "2026-11-17",
+    "judul": "Penipuan Kloning Suara AI Mengaku Anggota Keluarga dalam Keadaan Darurat",
+    "ringkasan": "Pelaku meniru suara kerabat dari rekaman media sosial untuk meminta transfer uang mendadak.",
+    "sumber": "Siber Polri",
+    "sumberUrl": "https://patrolisiber.id",
+    "sorotan": false,
+    "cara": "Pelaku mengambil potongan suara dari video publik, menirunya dengan AI, lalu menelepon keluarga korban dengan cerita kecelakaan atau penahanan yang butuh uang segera.",
+    "tanda": [
+      "Telepon dari nomor baru dengan cerita darurat dan tekanan waktu.",
+      "Pemanggil meminta transfer ke rekening pihak ketiga.",
+      "Pemanggil menolak panggilan video."
+    ],
+    "pencegahan": [
+      "Sepakati kata sandi keluarga untuk situasi darurat.",
+      "Tutup telepon dan hubungi balik nomor asli kerabat tersebut.",
+      "Batasi unggahan video publik berisi suara jelas."
+    ],
+    "tindakan": [
+      "Hubungi bank segera jika sempat mentransfer.",
+      "Simpan nomor telepon dan rekening tujuan.",
+      "Laporkan ke IASC OJK dan kepolisian."
+    ]
+  }
+]

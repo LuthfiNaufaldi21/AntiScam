@@ -1,1 +1,58 @@
 @import "tailwindcss";
+
+@theme {
+  --font-sans: "Space Grotesk", ui-sans-serif, system-ui, sans-serif;
+  --container-6xl: 100rem;
+  --color-ink: #14141f;
+  --color-lime: #b8f34f;
+  --color-paper: #f2f3ef;
+  --color-mist: #e6e8e1;
+  --color-warn-bg: #fff3c4;
+  --color-warn-ink: #8a5a00;
+  --color-safe-bg: #d9f7e3;
+  --color-safe-ink: #17663a;
+  --color-danger-bg: #ffe1e1;
+  --color-danger-ink: #a12525;
+  --color-info-bg: #e0ebff;
+  --color-info-ink: #2347a8;
+  --shadow-hard: 0 3px 0 0 #14141f;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-paper font-sans text-ink antialiased;
+  }
+  :focus-visible {
+    outline: 3px solid #14141f;
+    outline-offset: 2px;
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+  }
+}
+
+@layer components {
+  .card {
+    @apply rounded-2xl border-2 border-ink bg-white shadow-hard;
+  }
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ink px-4 py-2 text-sm font-semibold shadow-hard transition active:translate-y-0.5 active:shadow-none disabled:pointer-events-none disabled:opacity-50;
+  }
+  .btn-lime {
+    @apply bg-lime text-ink;
+  }
+  .btn-dark {
+    @apply bg-ink text-white;
+  }
+  .btn-light {
+    @apply bg-white text-ink;
+  }
+  .chip {
+    @apply inline-block rounded-md bg-lime px-2 py-0.5 text-xs font-semibold text-ink;
+  }
+}

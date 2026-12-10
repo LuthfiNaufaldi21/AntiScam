@@ -3,6 +3,7 @@ import Layout from './components/Layout'
 import Beranda from './pages/Beranda'
 import Berita from './pages/Berita'
 import DetailBerita from './pages/DetailBerita'
+import CekFile from './pages/CekFile'
 
 function Segera({ judul }) {
   return (
@@ -20,7 +21,7 @@ export default function App() {
         <Route index element={<Beranda />} />
         <Route path="berita" element={<Berita />} />
         <Route path="berita/:slug" element={<DetailBerita />} />
-        <Route path="cek-file" element={<Segera judul="Cek File" />} />
+        <Route path="cek-file" element={<CekFile />} />
         <Route path="ai-assistant" element={<Segera judul="AI Assistant" />} />
         <Route path="panduan" element={<Segera judul="Panduan Pelaporan" />} />
         <Route path="tentang" element={<Segera judul="Tentang" />} />

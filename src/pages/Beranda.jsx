@@ -46,11 +46,11 @@ const gambar = {
 }
 
 const kategori = [
-  { label: 'Phishing', nilai: 'Phishing', ikon: 'phishing' },
-  { label: 'Penipuan Marketplace', nilai: 'Marketplace', ikon: 'marketplace' },
-  { label: 'Investasi Palsu', nilai: 'Investasi', ikon: 'investasi' },
-  { label: 'Social Engineering', nilai: null, ikon: 'sosial' },
-  { label: 'Lampiran Mencurigakan', nilai: 'Lampiran Berbahaya', ikon: 'lampiran' },
+  { desktop: 'Phishing', mobile: 'Phishing', nilai: 'Phishing', ikon: 'phishing' },
+  { desktop: 'Penipuan Marketplace', mobile: 'Marketplace', nilai: 'Marketplace', ikon: 'marketplace' },
+  { desktop: 'Investasi Palsu', mobile: 'Investasi Palsu', nilai: 'Investasi', ikon: 'investasi' },
+  { desktop: 'Social Engineering', mobile: null, nilai: null, ikon: 'sosial' },
+  { desktop: 'Lampiran Mencurigakan', mobile: 'File APK', nilai: 'Lampiran Berbahaya', ikon: 'lampiran' },
 ]
 
 const fitur = [
@@ -82,33 +82,32 @@ function Judul({ children, deskripsi, aksi }) {
   return (
     <div className="flex flex-wrap items-end justify-between gap-x-8 gap-y-3">
       <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
-        <h2 className="rounded-md bg-lime px-2.5 py-0.5 text-2xl font-bold md:text-3xl">{children}</h2>
-        <p className="max-w-xl text-sm text-ink/60">{deskripsi}</p>
+        <h2 className="rounded-md bg-lime px-2.5 py-0.5 text-xl font-bold md:text-3xl">{children}</h2>
+        <p className="hidden max-w-xl text-sm text-ink/60 md:block">{deskripsi}</p>
       </div>
-      {aksi}
+      {aksi && <div className="hidden md:block">{aksi}</div>}
     </div>
   )
 }
 
 function Hero() {
   return (
-    <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-10 pt-12 md:grid-cols-[1.05fr_0.95fr] md:pb-14 md:pt-16">
+    <section className="mx-auto grid max-w-6xl items-center gap-10 px-4 pb-6 pt-8 md:grid-cols-[1.05fr_0.95fr] md:pb-14 md:pt-16">
       <div>
-        <h1 className="text-5xl font-bold leading-[1.08] lg:text-6xl">
+        <h1 className="text-3xl font-bold leading-[1.15] sm:text-4xl md:text-5xl md:leading-[1.08] lg:text-6xl">
           Kenali Penipuan.
           <br />
           Lindungi Dirimu.
         </h1>
-        <p className="mt-6 max-w-xl text-base text-ink/70">
+        <p className="mt-4 max-w-xl text-sm text-ink/70 md:mt-6 md:text-base">
           Kenali modus penipuan online terbaru di Indonesia, pelajari cara mencegahnya, konsultasi dengan AI, dan periksa lampiran sebelum membukanya.
         </p>
-        <div className="mt-8 flex flex-wrap gap-3">
-          <Link to="/cek-file" className="btn btn-dark px-5 py-3">
+        <div className="mt-6 flex flex-col gap-3 sm:flex-row md:mt-8">
+          <Link to="/cek-file" className="btn btn-dark w-full px-5 py-3 sm:w-auto">
             <Ikon nama="perisai" className="size-4" />
             Cek File Mencurigakan
           </Link>
-          <Link to="/ai-assistant" className="btn btn-lime px-5 py-3">
-            <Ikon nama="chat" className="size-4" />
+          <Link to="/ai-assistant" className="btn btn-lime w-full px-5 py-3 sm:w-auto">
             Konsultasi AI Assistant
           </Link>
         </div>
@@ -136,15 +135,16 @@ function Hero() {
 function Kategori() {
   return (
     <section className="mx-auto max-w-6xl px-4">
-      <ul className="flex flex-wrap gap-2 border-ink/20 md:justify-between md:gap-4 md:border-y md:py-5">
+      <ul className="flex flex-wrap gap-2 md:justify-between md:gap-4 md:border-y md:border-ink/20 md:py-5">
         {kategori.map((k) => (
-          <li key={k.label}>
+          <li key={k.desktop} className={k.mobile ? '' : 'hidden md:block'}>
             <Link
               to={k.nilai ? `/berita?kategori=${encodeURIComponent(k.nilai)}` : '/berita'}
-              className="flex items-center gap-2 rounded-full border-2 border-ink px-3 py-1 text-sm font-medium transition hover:bg-lime md:border-0 md:px-2"
+              className="flex items-center gap-2 rounded-full border-2 border-ink bg-white px-3 py-1 text-xs font-medium transition hover:bg-lime md:border-0 md:bg-transparent md:px-2 md:text-sm"
             >
-              <Ikon nama={k.ikon} className="size-4" />
-              {k.label}
+              <Ikon nama={k.ikon} className="hidden size-4 md:block" />
+              <span className="md:hidden">{k.mobile}</span>
+              <span className="hidden md:inline">{k.desktop}</span>
             </Link>
           </li>
         ))}
@@ -159,12 +159,12 @@ function KartuFitur({ f }) {
   const lingkar = f.gelap ? 'bg-lime text-ink' : 'bg-ink text-white'
 
   return (
-    <Link to={f.to} className={`card group flex min-h-52 items-stretch justify-between gap-6 p-7 transition hover:-translate-y-0.5 ${warna}`}>
+    <Link to={f.to} className={`card group flex items-stretch justify-between gap-6 p-5 transition hover:-translate-y-0.5 md:min-h-52 md:p-7 ${warna}`}>
       <div className="flex flex-col items-start">
         <span className="chip px-2.5 py-1 text-sm">{f.judul}</span>
-        <p className={`mt-4 max-w-sm flex-1 text-sm leading-relaxed ${teks}`}>{f.teks}</p>
-        <div className="mt-6 flex items-center gap-3 text-sm font-semibold">
-          <span className={`grid size-8 place-items-center rounded-full transition group-hover:translate-x-1 ${lingkar}`}>→</span>
+        <p className={`mt-3 max-w-sm flex-1 text-sm leading-relaxed md:mt-4 ${teks}`}>{f.teks}</p>
+        <div className="mt-5 flex items-center gap-3 text-sm font-semibold md:mt-6">
+          <span className={`grid size-7 place-items-center rounded-full transition group-hover:translate-x-1 md:size-8 ${lingkar}`}>→</span>
           {f.aksi}
         </div>
       </div>
@@ -175,11 +175,11 @@ function KartuFitur({ f }) {
 
 function FiturUtama() {
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-14">
+    <section className="mx-auto max-w-6xl px-4 pt-10 md:pt-14">
       <Judul deskripsi="Satu tempat untuk memahami modus penipuan, berkonsultasi dengan AI, memeriksa lampiran, dan mengikuti panduan pelaporan.">
         Fitur Utama
       </Judul>
-      <div className="mt-7 grid gap-5 md:grid-cols-2">
+      <div className="mt-5 grid gap-4 md:mt-7 md:grid-cols-2 md:gap-5">
         {fitur.map((f) => (
           <KartuFitur key={f.to} f={f} />
         ))}
@@ -190,10 +190,10 @@ function FiturUtama() {
 
 function AjakanBertanya() {
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-14">
-      <div className="card flex flex-col items-start justify-between gap-6 bg-mist p-7 md:flex-row md:items-center md:px-10 md:py-9">
+    <section className="mx-auto hidden max-w-6xl px-4 pt-14 md:block">
+      <div className="card flex items-center justify-between gap-6 bg-mist px-10 py-9">
         <div>
-          <h2 className="text-2xl font-bold md:text-3xl">Ragu dengan pesan atau file yang kamu terima?</h2>
+          <h2 className="text-3xl font-bold">Ragu dengan pesan atau file yang kamu terima?</h2>
           <p className="mt-3 max-w-2xl text-sm text-ink/65">
             Jangan terburu-buru klik tautan atau mentransfer dana. Tanyakan indikasi penipuannya ke AI Assistant kami, tanpa perlu login.
           </p>
@@ -201,7 +201,7 @@ function AjakanBertanya() {
             Tanya AI Assistant
           </Link>
         </div>
-        <svg viewBox="0 0 120 120" className="hidden size-28 shrink-0 md:block" fill="none" stroke="#14141f" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 120 120" className="size-28 shrink-0" fill="none" stroke="#14141f" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="60" cy="60" r="44" />
           <path d="M60 22 68 52 98 60 68 68 60 98 52 68 22 60 52 52Z" fill="#b8f34f" />
           <circle cx="102" cy="28" r="6" fill="#14141f" />
@@ -213,9 +213,14 @@ function AjakanBertanya() {
 
 function BeritaTerbaru() {
   const terbaru = [...berita].sort((a, b) => b.tanggal.localeCompare(a.tanggal)).slice(0, 3)
+  const kelasItem = [
+    'flex max-md:border-b border-white/15',
+    'flex md:border-l border-white/15',
+    'hidden md:flex md:border-l border-white/15',
+  ]
 
   return (
-    <section className="mx-auto max-w-6xl px-4 pt-14">
+    <section className="mx-auto max-w-6xl px-4 pt-10 md:pt-14">
       <Judul
         deskripsi="Laporan modus penipuan online terkini di Indonesia beserta langkah penanganannya."
         aksi={
@@ -227,23 +232,23 @@ function BeritaTerbaru() {
         Berita Terbaru
       </Judul>
 
-      <div className="card mt-7 divide-y divide-white/15 bg-ink text-white md:grid md:grid-cols-3 md:divide-x md:divide-y-0">
-        {terbaru.map((item) => (
-          <article key={item.slug} className="flex flex-col p-6 md:p-8">
+      <div className="card mt-5 bg-ink text-white md:mt-7 md:grid md:grid-cols-3">
+        {terbaru.map((item, i) => (
+          <article key={item.slug} className={`flex-col p-5 md:p-8 ${kelasItem[i]}`}>
             <div className="flex items-center justify-between gap-3">
               <span className="chip">{item.kategori}</span>
-              <time dateTime={item.tanggal} className="text-xs text-white/60">
+              <time dateTime={item.tanggal} className="hidden text-xs text-white/60 md:block">
                 {formatTanggal(item.tanggal)}
               </time>
             </div>
-            <h3 className="mt-4 text-xl font-bold leading-snug">
+            <h3 className="mt-3 text-base font-bold leading-snug md:mt-4 md:text-xl">
               <Link to={`/berita/${item.slug}`} className="hover:underline">
                 {item.judul}
               </Link>
             </h3>
-            <p className="mt-3 flex-1 text-sm leading-relaxed text-white/65">{item.ringkasan}</p>
-            <Link to={`/berita/${item.slug}`} className="mt-5 text-sm font-semibold text-lime hover:underline">
-              Baca selengkapnya ↗
+            <p className="mt-3 hidden flex-1 text-sm leading-relaxed text-white/65 md:block">{item.ringkasan}</p>
+            <Link to={`/berita/${item.slug}`} className="mt-4 text-sm font-semibold text-lime hover:underline md:mt-5">
+              Baca selengkapnya →
             </Link>
           </article>
         ))}

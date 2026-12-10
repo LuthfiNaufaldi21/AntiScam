@@ -22,7 +22,7 @@ function Logo() {
   )
 }
 
-export default function Navbar() {
+export default function Navbar({ dark, onToggleTheme }) {
   const [open, setOpen] = useState(false)
   const close = () => setOpen(false)
 
@@ -40,9 +40,11 @@ export default function Navbar() {
               {l.label}
             </NavLink>
           ))}
-          <NavLink to="/cek-file" className="btn btn-light ml-2">
-            Cek File
-          </NavLink>
+          <NavLink to="/cek-file" className="btn btn-light ml-2">Cek File</NavLink>
+          <button type="button" onClick={onToggleTheme} className="btn btn-light ml-2 px-3" aria-label={`Aktifkan mode ${dark ? 'terang' : 'gelap'}`} title={`Mode ${dark ? 'terang' : 'gelap'}`}>
+            <span aria-hidden="true">{dark ? '☀' : '☾'}</span>
+            <span>{dark ? 'Terang' : 'Gelap'}</span>
+          </button>
         </nav>
 
         <div className="flex items-center gap-2 md:hidden">
@@ -61,6 +63,9 @@ export default function Navbar() {
               <path d={open ? 'M6 6l12 12M18 6 6 18' : 'M4 7h16M4 12h16M4 17h16'} />
             </svg>
           </button>
+          <button type="button" onClick={onToggleTheme} className="btn btn-light px-3" aria-label={`Aktifkan mode ${dark ? 'terang' : 'gelap'}`} title={`Mode ${dark ? 'terang' : 'gelap'}`}>
+            <span aria-hidden="true">{dark ? '☀' : '☾'}</span>
+          </button>
         </div>
       </div>
 
@@ -74,6 +79,11 @@ export default function Navbar() {
                 </NavLink>
               </li>
             ))}
+            <li>
+              <button type="button" onClick={() => { onToggleTheme(); close() }} className="block w-full rounded-lg px-3 py-2 text-left text-sm font-medium hover:bg-mist">
+                {dark ? '☀ Ganti ke mode terang' : '☾ Ganti ke mode gelap'}
+              </button>
+            </li>
           </ul>
         </nav>
       )}

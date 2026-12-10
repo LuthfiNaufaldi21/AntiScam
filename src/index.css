@@ -19,20 +19,60 @@
 }
 
 @layer base {
+  :root {
+    color-scheme: light;
+    --color-surface-strong: #14141f;
+  }
+  :root.dark {
+    color-scheme: dark;
+    --color-ink: #f2f3f7;
+    --color-paper: #111217;
+    --color-mist: #252731;
+    --color-warn-bg: #3b3017;
+    --color-warn-ink: #ffdc83;
+    --color-safe-bg: #173323;
+    --color-safe-ink: #8ee4aa;
+    --color-danger-bg: #3b2024;
+    --color-danger-ink: #ffaaaa;
+    --color-info-bg: #1d2942;
+    --color-info-ink: #abc2ff;
+    --color-surface-strong: #1b1c25;
+    --shadow-hard: 0 3px 0 0 #08090d;
+  }
   html {
     scroll-behavior: smooth;
   }
   body {
     @apply bg-paper font-sans text-ink antialiased;
   }
+  :root.dark body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
   :focus-visible {
-    outline: 3px solid #14141f;
+    outline: 3px solid var(--color-ink);
     outline-offset: 2px;
   }
   @media (prefers-reduced-motion: reduce) {
     html {
       scroll-behavior: auto;
     }
+  }
+}
+
+@layer utilities {
+  :root.dark .bg-white {
+    background-color: #20212b;
+  }
+  :root.dark .bg-ink,
+  :root.dark .btn-dark {
+    background-color: var(--color-surface-strong);
+  }
+  :root.dark .btn-lime,
+  :root.dark .chip,
+  :root.dark .bg-lime,
+  :root.dark nav a.bg-lime {
+    color: #14141f;
   }
 }
 
@@ -55,4 +95,34 @@
   .chip {
     @apply inline-block rounded-md bg-lime px-2 py-0.5 text-xs font-semibold text-ink;
   }
+}
+
+/* Theme overrides must follow component styles so component buttons keep contrast. */
+:root.dark .bg-white {
+  background-color: #20212b;
+}
+:root.dark .card {
+  background-color: #20212b;
+  border-color: #343642;
+}
+:root.dark .border-ink {
+  border-color: #343642;
+}
+:root.dark .bg-ink,
+:root.dark .btn-dark {
+  background-color: #1b1c25;
+}
+:root.dark .btn-light {
+  background-color: #282a35;
+  color: #f2f3f7;
+  border-color: #b8f34f;
+}
+:root.dark .btn-light:hover {
+  background-color: #343642;
+}
+:root.dark .btn-lime,
+:root.dark .chip,
+:root.dark .bg-lime,
+:root.dark nav a.bg-lime {
+  color: #14141f;
 }

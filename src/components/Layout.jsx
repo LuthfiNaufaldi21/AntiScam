@@ -3,7 +3,7 @@ import { Outlet, useLocation } from 'react-router-dom'
 import Navbar from './Navbar'
 import Footer from './Footer'
 
-export default function Layout() {
+export default function Layout({ dark, onToggleTheme }) {
   const { pathname } = useLocation()
 
   useEffect(() => {
@@ -12,7 +12,7 @@ export default function Layout() {
 
   return (
     <div className="flex min-h-screen flex-col">
-      <Navbar />
+      <Navbar dark={dark} onToggleTheme={onToggleTheme} />
       <main className="flex-1">
         <Outlet />
       </main>

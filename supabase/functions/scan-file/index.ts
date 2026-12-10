@@ -1,3 +1,4 @@
+export {}
 const VT = 'https://www.virustotal.com/api/v3'
 const MAKS_BYTE = 32 * 1024 * 1024
 const EKSTENSI = ['pdf', 'docx', 'xlsx', 'apk', 'zip']

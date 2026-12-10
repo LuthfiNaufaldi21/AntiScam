@@ -4,6 +4,7 @@ import Beranda from './pages/Beranda'
 import Berita from './pages/Berita'
 import DetailBerita from './pages/DetailBerita'
 import CekFile from './pages/CekFile'
+import AiAssistant from './pages/AiAssistant'
 
 function Segera({ judul }) {
   return (
@@ -22,7 +23,7 @@ export default function App() {
         <Route path="berita" element={<Berita />} />
         <Route path="berita/:slug" element={<DetailBerita />} />
         <Route path="cek-file" element={<CekFile />} />
-        <Route path="ai-assistant" element={<Segera judul="AI Assistant" />} />
+        <Route path="ai-assistant" element={<AiAssistant />} />
         <Route path="panduan" element={<Segera judul="Panduan Pelaporan" />} />
         <Route path="tentang" element={<Segera judul="Tentang" />} />
         <Route path="*" element={<Segera judul="Halaman tidak ditemukan" />} />

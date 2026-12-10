@@ -4,7 +4,7 @@ import { Link, NavLink } from 'react-router-dom'
 const links = [
   { to: '/berita', label: 'Berita' },
   { to: '/panduan', label: 'Panduan' },
-  { to: '/ai-assistant', label: 'AI Assistant' },
+  { to: '/ai-assistant', label: 'CakCek' },
   { to: '/tentang', label: 'Tentang' },
 ]
 

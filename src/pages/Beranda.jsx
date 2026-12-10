@@ -56,7 +56,7 @@ const kategori = [
 const fitur = [
   { to: '/berita', judul: 'Berita Penipuan', teks: 'Ringkasan kasus terbaru lengkap dengan tanda bahaya dan sumber resmi.', aksi: 'Baca berita', gambar: 'berita', gelap: false },
   { to: '/cek-file', judul: 'Cek File', teks: 'Periksa lampiran mencurigakan tanpa membukanya di perangkat Anda.', aksi: 'Periksa file', gambar: 'file', gelap: true },
-  { to: '/ai-assistant', judul: 'AI Assistant', teks: 'Tempel teks pesan mencurigakan untuk mengetahui indikasi risiko dan sarannya.', aksi: 'Mulai bertanya', gambar: 'chat', gelap: true },
+  { to: '/ai-assistant', judul: 'CakCek', teks: 'Tempel teks pesan mencurigakan untuk mengetahui indikasi risiko dan sarannya.', aksi: 'Mulai bertanya', gambar: 'chat', gelap: true },
   { to: '/panduan', judul: 'Panduan Pelaporan', teks: 'Langkah darurat pengamanan akun, penyimpanan bukti, dan kanal resmi IASC OJK.', aksi: 'Pelajari panduan', gambar: 'panduan', gelap: false },
 ]
 
@@ -108,7 +108,7 @@ function Hero() {
             Cek File Mencurigakan
           </Link>
           <Link to="/ai-assistant" className="btn btn-lime w-full px-5 py-3 sm:w-auto">
-            Konsultasi AI Assistant
+            Konsultasi CakCek
           </Link>
         </div>
       </div>
@@ -195,10 +195,10 @@ function AjakanBertanya() {
         <div>
           <h2 className="text-3xl font-bold">Ragu dengan pesan atau file yang kamu terima?</h2>
           <p className="mt-3 max-w-2xl text-sm text-ink/65">
-            Jangan terburu-buru klik tautan atau mentransfer dana. Tanyakan indikasi penipuannya ke AI Assistant kami, tanpa perlu login.
+            Jangan terburu-buru klik tautan atau mentransfer dana. Tanyakan indikasi penipuannya ke CakCek kami, tanpa perlu login.
           </p>
           <Link to="/ai-assistant" className="btn btn-dark mt-6 px-5 py-3">
-            Tanya AI Assistant
+            Tanya CakCek
           </Link>
         </div>
         <svg viewBox="0 0 120 120" className="size-28 shrink-0" fill="none" stroke="#14141f" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">

@@ -3,7 +3,7 @@ import { Link } from 'react-router-dom'
 const nav = [
   { to: '/berita', label: 'Berita Penipuan' },
   { to: '/cek-file', label: 'Cek File Mencurigakan' },
-  { to: '/ai-assistant', label: 'AI Assistant' },
+  { to: '/ai-assistant', label: 'CakCek' },
   { to: '/panduan', label: 'Panduan Pelaporan' },
 ]
 

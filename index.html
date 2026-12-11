@@ -9,6 +9,13 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <script>
+      try {
+        var tema = localStorage.getItem('antiscam-theme')
+        var gelap = tema ? tema === 'dark' : window.matchMedia('(prefers-color-scheme: dark)').matches
+        if (gelap) document.documentElement.classList.add('dark')
+      } catch (e) {}
+    </script>
     <title>AntiScam</title>
   </head>
   <body>

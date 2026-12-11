@@ -21,33 +21,40 @@
 @layer base {
   :root {
     color-scheme: light;
-    --color-surface-strong: #14141f;
+    --surface: #ffffff;
+    --panel: #14141f;
+    --line: #14141f;
+    --lime-line: #14141f;
+    --btn-light: #ffffff;
+    --btn-light-hover: #e6e8e1;
   }
   :root.dark {
     color-scheme: dark;
-    --color-ink: #f2f3f7;
-    --color-paper: #111217;
-    --color-mist: #252731;
-    --color-warn-bg: #3b3017;
-    --color-warn-ink: #ffdc83;
-    --color-safe-bg: #173323;
-    --color-safe-ink: #8ee4aa;
-    --color-danger-bg: #3b2024;
-    --color-danger-ink: #ffaaaa;
-    --color-info-bg: #1d2942;
-    --color-info-ink: #abc2ff;
-    --color-surface-strong: #1b1c25;
-    --shadow-hard: 0 3px 0 0 #08090d;
+    --color-ink: #e9ecf5;
+    --color-paper: #1b1e2c;
+    --color-mist: #2f3449;
+    --color-warn-bg: #3a3120;
+    --color-warn-ink: #ffd97a;
+    --color-safe-bg: #1e3a2d;
+    --color-safe-ink: #8de8ac;
+    --color-danger-bg: #3d2830;
+    --color-danger-ink: #ffb0b0;
+    --color-info-bg: #25304f;
+    --color-info-ink: #b4c7ff;
+    --shadow-hard: 0 3px 0 0 #0e1019;
+    --surface: #262b3d;
+    --panel: #2b3354;
+    --line: #737ea4;
+    --lime-line: #b8f34f;
+    --btn-light: #30364d;
+    --btn-light-hover: #3b4361;
+    scrollbar-color: #4b5478 #1b1e2c;
   }
   html {
     scroll-behavior: smooth;
   }
   body {
     @apply bg-paper font-sans text-ink antialiased;
-  }
-  :root.dark body {
-    background-color: var(--color-paper);
-    color: var(--color-ink);
   }
   :focus-visible {
     outline: 3px solid var(--color-ink);
@@ -60,69 +67,65 @@
   }
 }
 
-@layer utilities {
-  :root.dark .bg-white {
-    background-color: #20212b;
+@layer components {
+  .card {
+    @apply rounded-2xl border-2 shadow-hard;
+    background-color: var(--surface);
+    border-color: var(--line);
   }
-  :root.dark .bg-ink,
-  :root.dark .btn-dark {
-    background-color: var(--color-surface-strong);
+  .btn {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 px-4 py-2 text-sm font-semibold shadow-hard transition active:translate-y-0.5 active:shadow-none disabled:pointer-events-none disabled:opacity-50;
+    border-color: var(--line);
   }
-  :root.dark .btn-lime,
-  :root.dark .chip,
-  :root.dark .bg-lime,
-  :root.dark nav a.bg-lime {
+  .btn-lime {
+    background-color: var(--color-lime);
+    color: #14141f;
+    border-color: var(--lime-line);
+  }
+  .btn-dark {
+    background-color: var(--panel);
+    color: #ffffff;
+  }
+  .btn-light {
+    background-color: var(--btn-light);
+    color: var(--color-ink);
+  }
+  .chip {
+    @apply inline-block rounded-md px-2 py-0.5 text-xs font-semibold;
+    background-color: var(--color-lime);
     color: #14141f;
   }
 }
 
-@layer components {
-  .card {
-    @apply rounded-2xl border-2 border-ink bg-white shadow-hard;
-  }
-  .btn {
-    @apply inline-flex items-center justify-center gap-2 rounded-xl border-2 border-ink px-4 py-2 text-sm font-semibold shadow-hard transition active:translate-y-0.5 active:shadow-none disabled:pointer-events-none disabled:opacity-50;
-  }
-  .btn-lime {
-    @apply bg-lime text-ink;
-  }
-  .btn-dark {
-    @apply bg-ink text-white;
-  }
-  .btn-light {
-    @apply bg-white text-ink;
-  }
-  .chip {
-    @apply inline-block rounded-md bg-lime px-2 py-0.5 text-xs font-semibold text-ink;
-  }
-}
-
-/* Theme overrides must follow component styles so component buttons keep contrast. */
 :root.dark .bg-white {
-  background-color: #20212b;
+  background-color: var(--surface);
 }
-:root.dark .card {
-  background-color: #20212b;
-  border-color: #343642;
+:root.dark .bg-ink {
+  background-color: var(--panel);
 }
 :root.dark .border-ink {
-  border-color: #343642;
+  border-color: var(--line);
 }
-:root.dark .bg-ink,
-:root.dark .btn-dark {
-  background-color: #1b1c25;
+:root.dark .bg-lime {
+  color: #14141f;
 }
-:root.dark .btn-light {
-  background-color: #282a35;
-  color: #f2f3f7;
-  border-color: #b8f34f;
+:root.dark .bg-lime\/70 {
+  background-color: #33461f;
+  border-color: #6f9a2e;
+  color: #f0f6e4;
+}
+:root.dark .bg-lime\/40 {
+  background-color: color-mix(in oklab, var(--color-lime) 22%, var(--surface));
 }
 :root.dark .btn-light:hover {
-  background-color: #343642;
+  background-color: var(--btn-light-hover);
 }
-:root.dark .btn-lime,
-:root.dark .chip,
-:root.dark .bg-lime,
-:root.dark nav a.bg-lime {
-  color: #14141f;
+:root.dark [aria-pressed="true"].bg-ink,
+:root.dark [aria-current="page"].btn-dark,
+:root.dark [aria-current="step"].bg-ink {
+  border-color: var(--color-lime);
+}
+:root.dark [aria-pressed="true"].bg-ink,
+:root.dark [aria-current="page"].btn-dark {
+  color: var(--color-lime);
 }

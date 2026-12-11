@@ -1,7 +1,7 @@
 import { useEffect, useRef, useState } from 'react'
 import { Link } from 'react-router-dom'
 import { EKSTENSI, MAKS_MB, ekstensi, formatUkuran, namaJenis, periksaBerkas } from '../lib/fileCheck'
-import { pindai } from '../lib/scanAPI'
+import { pindai } from '../lib/scanApi'
 
 const langkah = ['Pilih File', 'Persetujuan', 'Pemeriksaan', 'Hasil']
 const langkahAktif = { 1: 0, 2: 0, 9: 0, 10: 0, 3: 1, 4: 2, 5: 3, 6: 3, 7: 3, 8: 3 }
@@ -58,18 +58,30 @@ function Ikon({ d, className = 'size-6' }) {
 
 function Indikator({ aktif }) {
   return (
-    <ol className="mt-6 grid grid-cols-2 gap-2 md:grid-cols-4" aria-label="Langkah pemeriksaan">
-      {langkah.map((nama, i) => (
-        <li
-          key={nama}
-          aria-current={i === aktif ? 'step' : undefined}
-          className={`flex items-center gap-2 rounded-xl border-2 border-ink px-3 py-2 text-sm font-semibold ${i === aktif ? 'bg-ink text-white' : 'bg-white'}`}
-        >
-          <span className={`grid size-5 shrink-0 place-items-center rounded-full text-xs ${i === aktif ? 'bg-lime text-ink' : 'border border-ink'}`}>{i + 1}</span>
-          {nama}
-        </li>
-      ))}
-    </ol>
+    <>
+      <div className="mt-5 md:hidden" role="group" aria-label={`Langkah ${aktif + 1} dari ${langkah.length}: ${langkah[aktif]}`}>
+        <p className="text-sm font-semibold">
+          Langkah {aktif + 1} dari {langkah.length}: {langkah[aktif]}
+        </p>
+        <div className="mt-2 grid grid-cols-4 gap-1.5" aria-hidden="true">
+          {langkah.map((nama, i) => (
+            <span key={nama} className={`h-2.5 rounded-full border-2 border-ink ${i <= aktif ? 'bg-lime' : 'bg-white'}`} />
+          ))}
+        </div>
+      </div>
+      <ol className="mt-6 hidden grid-cols-4 gap-2 md:grid" aria-label="Langkah pemeriksaan">
+        {langkah.map((nama, i) => (
+          <li
+            key={nama}
+            aria-current={i === aktif ? 'step' : undefined}
+            className={`flex items-center gap-2 rounded-xl border-2 border-ink px-3 py-2 text-sm font-semibold ${i === aktif ? 'bg-ink text-white' : 'bg-white'}`}
+          >
+            <span className={`grid size-5 shrink-0 place-items-center rounded-full text-xs ${i === aktif ? 'bg-lime text-ink' : 'border border-ink'}`}>{i + 1}</span>
+            {nama}
+          </li>
+        ))}
+      </ol>
+    </>
   )
 }
 
@@ -109,12 +121,15 @@ function AreaUnggah({ seret, setSeret, onFile, inputRef }) {
         setSeret(false)
         onFile(e.dataTransfer.files?.[0])
       }}
-      className={`rounded-2xl border-2 border-dashed border-ink px-6 py-10 text-center transition md:py-14 ${seret ? 'bg-lime/40' : 'bg-white'}`}
+      className={`rounded-2xl border-2 border-dashed border-ink px-4 py-8 text-center transition sm:px-6 md:py-14 ${seret ? 'bg-lime/40' : 'bg-white'}`}
     >
       <span className="mx-auto grid size-12 place-items-center rounded-full bg-ink text-white">
         <Ikon d="M12 16V5m0 0-4 4m4-4 4 4M5 19h14" />
       </span>
-      <p className="mt-4 font-bold">Seret file ke sini atau pilih dari perangkat</p>
+      <p className="mt-4 font-bold">
+        <span className="hidden md:inline">Seret file ke sini atau pilih dari perangkat</span>
+        <span className="md:hidden">Pilih file dari perangkat Anda</span>
+      </p>
       <p className="mx-auto mt-2 max-w-sm text-xs text-ink/60">
         Format didukung: {EKSTENSI.map((e) => `.${e}`).join(', ')} · Maksimum ukuran: {MAKS_MB} MB. File tidak akan dibuka atau dijalankan.
       </p>
@@ -127,7 +142,7 @@ function AreaUnggah({ seret, setSeret, onFile, inputRef }) {
         aria-hidden="true"
         onChange={(e) => onFile(e.target.files?.[0])}
       />
-      <button type="button" className="btn btn-dark mt-5" onClick={() => inputRef.current?.click()}>
+      <button type="button" className="btn btn-dark mt-5 w-full sm:w-auto" onClick={() => inputRef.current?.click()}>
         Pilih File
       </button>
     </div>
@@ -166,11 +181,11 @@ function Persetujuan({ onSetuju, onBatal }) {
         <li>File yang dikirim ke VirusTotal dapat dibagikan kepada mitra keamanan dan pelanggan layanan berbayarnya sesuai kebijakan layanan tersebut. Jangan periksa file yang berisi data pribadi atau rahasia.</li>
         <li>Jika Anda batal, file tidak dikirim ke mana pun.</li>
       </ul>
-      <div className="flex flex-wrap gap-3">
-        <button type="button" className="btn btn-lime" onClick={onSetuju}>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <button type="button" className="btn btn-lime w-full sm:w-auto" onClick={onSetuju}>
           Setuju dan Periksa
         </button>
-        <button type="button" className="btn btn-light" onClick={onBatal}>
+        <button type="button" className="btn btn-light w-full sm:w-auto" onClick={onBatal}>
           Batal
         </button>
       </div>
@@ -185,7 +200,7 @@ function Memeriksa({ tahap, onBatal }) {
       <h2 className="mt-5 text-xl font-bold">Memeriksa file</h2>
       <p className="mt-2 text-sm text-ink/70">{teksTahap[tahap] ?? teksTahap.hash}</p>
       <p className="mt-1 text-xs text-ink/60">Biasanya 20 sampai 60 detik untuk file yang belum pernah dipindai. Jangan tutup halaman ini.</p>
-      <button type="button" className="btn btn-light mt-5" onClick={onBatal}>
+      <button type="button" className="btn btn-light mt-5 w-full sm:w-auto" onClick={onBatal}>
         Batalkan
       </button>
     </div>
@@ -219,12 +234,12 @@ function Hasil({ hasil, peringatan, onUlang }) {
         Catatan keterbatasan: hasil ini bersifat informatif dan bukan jaminan mutlak. Pemeriksaan ini bukan pemeriksaan resmi.
       </p>
 
-      <div className="flex flex-wrap gap-3">
-        <button type="button" className="btn btn-dark" onClick={onUlang}>
+      <div className="flex flex-col gap-3 sm:flex-row">
+        <button type="button" className="btn btn-dark w-full sm:w-auto" onClick={onUlang}>
           Periksa file lain
         </button>
         {hasil.status === 'ancaman' && (
-          <Link to="/panduan" className="btn btn-light">
+          <Link to="/panduan" className="btn btn-light w-full sm:w-auto">
             Buka Panduan Pelaporan
           </Link>
         )}
@@ -284,15 +299,15 @@ export default function CekFile() {
   }
 
   return (
-    <div className="mx-auto max-w-4xl px-4 py-12">
-      <h1 className="inline-block rounded-md bg-lime px-2 text-3xl font-bold">Cek File Mencurigakan</h1>
+    <div className="mx-auto max-w-4xl px-4 py-6 md:py-12">
+      <h1 className="inline-block rounded-md bg-lime px-2 text-2xl font-bold md:text-3xl">Cek File Mencurigakan</h1>
       <p className="mt-3 max-w-2xl text-sm text-ink/70">
         Periksa lampiran yang sudah ada di perangkat Anda tanpa membukanya. Jangan mengunduh lampiran mencurigakan baru hanya untuk diperiksa.
       </p>
 
       <Indikator aktif={langkahAktif[status]} />
 
-      <section className="card mt-5 p-5 md:p-8" aria-live="polite">
+      <section className="card mt-5 p-4 sm:p-5 md:p-8" aria-live="polite">
         {(status === 1 || status === 9 || status === 10) && (
           <>
             {status === 9 && berkas && (
@@ -314,11 +329,11 @@ export default function CekFile() {
             <h2 className="text-xl font-bold">File dipilih</h2>
             <KartuBerkas berkas={berkas} />
             <Peringatan daftar={peringatan} />
-            <div className="flex flex-wrap gap-3">
-              <button type="button" className="btn btn-lime" onClick={() => setStatus(3)}>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <button type="button" className="btn btn-lime w-full sm:w-auto" onClick={() => setStatus(3)}>
                 Lanjutkan
               </button>
-              <button type="button" className="btn btn-light" onClick={reset}>
+              <button type="button" className="btn btn-light w-full sm:w-auto" onClick={reset}>
                 Pilih file lain
               </button>
             </div>
@@ -342,11 +357,11 @@ export default function CekFile() {
         {status === 8 && (
           <div className="space-y-4">
             <Galat judul="Pemeriksaan gagal">{pesanGalat[kodeGalat] ?? 'Terjadi kesalahan saat memeriksa file. Periksa koneksi internet Anda, lalu coba lagi.'}</Galat>
-            <div className="flex flex-wrap gap-3">
-              <button type="button" className="btn btn-lime" onClick={mulai}>
+            <div className="flex flex-col gap-3 sm:flex-row">
+              <button type="button" className="btn btn-lime w-full sm:w-auto" onClick={mulai}>
                 Coba lagi
               </button>
-              <button type="button" className="btn btn-light" onClick={reset}>
+              <button type="button" className="btn btn-light w-full sm:w-auto" onClick={reset}>
                 Pilih file lain
               </button>
             </div>

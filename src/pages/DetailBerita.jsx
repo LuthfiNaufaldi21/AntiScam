@@ -4,7 +4,7 @@ import { formatTanggal } from '../lib/format'
 
 function Kotak({ judul, daftar, kelas }) {
   return (
-    <section className={`rounded-2xl border-2 p-5 ${kelas}`}>
+    <section className={`rounded-2xl border-2 p-4 sm:p-5 ${kelas}`}>
       <h2 className="font-bold">{judul}</h2>
       <ul className="mt-3 list-disc space-y-2 pl-5 text-sm">
         {daftar.map((d) => (
@@ -34,16 +34,21 @@ export default function DetailBerita() {
   const terkait = berita.filter((b) => b.slug !== item.slug).slice(0, 2)
 
   return (
-    <div className="mx-auto max-w-6xl px-4 py-10">
+    <div className="mx-auto max-w-6xl px-4 py-6 md:py-10">
       <nav aria-label="Breadcrumb" className="text-xs text-ink/60">
-        <Link to="/" className="hover:underline">Beranda</Link>
-        {' / '}
-        <Link to="/berita" className="hover:underline">Berita Penipuan</Link>
-        {' / '}
-        <span className="font-semibold text-ink">{item.judul}</span>
+        <Link to="/berita" className="font-semibold hover:underline sm:hidden">
+          ← Kembali ke Berita
+        </Link>
+        <span className="hidden sm:inline">
+          <Link to="/" className="hover:underline">Beranda</Link>
+          {' / '}
+          <Link to="/berita" className="hover:underline">Berita Penipuan</Link>
+          {' / '}
+          <span className="font-semibold text-ink">{item.judul}</span>
+        </span>
       </nav>
 
-      <header className="mt-5 max-w-3xl">
+      <header className="mt-4 max-w-3xl md:mt-5">
         <p className="flex flex-wrap items-center gap-2 text-xs text-ink/70">
           <span className="chip">{item.kategori}</span>
           <span>Dipublikasikan: {formatTanggal(item.tanggal, true)}</span>
@@ -54,12 +59,12 @@ export default function DetailBerita() {
             </a>
           </span>
         </p>
-        <h1 className="mt-3 text-3xl font-bold leading-tight md:text-4xl">{item.judul}</h1>
+        <h1 className="mt-3 text-2xl font-bold leading-tight sm:text-3xl md:text-4xl">{item.judul}</h1>
       </header>
 
-      <div className="mt-8 grid gap-8 lg:grid-cols-[1fr_320px]">
+      <div className="mt-6 grid gap-6 md:mt-8 md:gap-8 lg:grid-cols-[1fr_320px]">
         <article className="space-y-6">
-          <section className="card bg-mist p-5">
+          <section className="card bg-mist p-4 sm:p-5">
             <h2 className="font-bold">Ringkasan Kasus</h2>
             <p className="mt-2 text-sm text-ink/80">{item.ringkasan}</p>
           </section>

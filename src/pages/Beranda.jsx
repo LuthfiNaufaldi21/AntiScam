@@ -56,7 +56,7 @@ const kategori = [
 const fitur = [
   { to: '/berita', judul: 'Berita Penipuan', teks: 'Ringkasan kasus terbaru lengkap dengan tanda bahaya dan sumber resmi.', aksi: 'Baca berita', gambar: 'berita', gelap: false },
   { to: '/cek-file', judul: 'Cek File', teks: 'Periksa lampiran mencurigakan tanpa membukanya di perangkat Anda.', aksi: 'Periksa file', gambar: 'file', gelap: true },
-  { to: '/ai-assistant', judul: 'CakCek', teks: 'Tempel teks pesan mencurigakan untuk mengetahui indikasi risiko dan sarannya.', aksi: 'Mulai bertanya', gambar: 'chat', gelap: true },
+  { to: '/ai-assistant', judul: 'AI Assistant', teks: 'Tempel teks pesan mencurigakan untuk mengetahui indikasi risiko dan sarannya.', aksi: 'Mulai bertanya', gambar: 'chat', gelap: true },
   { to: '/panduan', judul: 'Panduan Pelaporan', teks: 'Langkah darurat pengamanan akun, penyimpanan bukti, dan kanal resmi IASC OJK.', aksi: 'Pelajari panduan', gambar: 'panduan', gelap: false },
 ]
 
@@ -108,22 +108,22 @@ function Hero() {
             Cek File Mencurigakan
           </Link>
           <Link to="/ai-assistant" className="btn btn-lime w-full px-5 py-3 sm:w-auto">
-            Konsultasi CakCek
+            Konsultasi AI Assistant
           </Link>
         </div>
       </div>
 
       <div className="hidden justify-center md:flex" aria-hidden="true">
-        <svg viewBox="0 0 420 320" className="w-full max-w-lg" fill="none" stroke="#14141f" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
+        <svg viewBox="0 0 420 320" className="w-full max-w-lg text-ink" fill="none" stroke="currentColor" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round">
           <ellipse cx="210" cy="165" rx="190" ry="130" strokeDasharray="3 9" strokeWidth="2" />
-          <circle cx="58" cy="100" r="9" fill="#fff" />
-          <circle cx="342" cy="238" r="6" fill="#14141f" />
-          <path d="M210 40 122 74v84c0 52 36 88 88 104 52-16 88-52 88-104V74l-88-34Z" fill="#b8f34f" strokeWidth="4" />
-          <rect x="168" y="108" width="84" height="64" rx="8" fill="#fff" />
-          <rect x="182" y="122" width="36" height="12" rx="4" fill="#b8f34f" />
-          <path d="M182 150h56M182 160h38" />
-          <circle cx="254" cy="190" r="20" fill="#fff" strokeWidth="4" />
-          <path d="m269 205 20 20" strokeWidth="6" />
+          <circle cx="58" cy="100" r="9" fill="#fff" stroke="#14141f" />
+          <circle cx="342" cy="238" r="6" fill="currentColor" />
+          <path d="M210 40 122 74v84c0 52 36 88 88 104 52-16 88-52 88-104V74l-88-34Z" fill="#b8f34f" stroke="#14141f" strokeWidth="4" />
+          <rect x="168" y="108" width="84" height="64" rx="8" fill="#fff" stroke="#14141f" />
+          <rect x="182" y="122" width="36" height="12" rx="4" fill="#b8f34f" stroke="#14141f" />
+          <path d="M182 150h56M182 160h38" stroke="#14141f" />
+          <circle cx="254" cy="190" r="20" fill="#fff" stroke="#14141f" strokeWidth="4" />
+          <path d="m269 205 20 20" stroke="#14141f" strokeWidth="6" />
           <path d="M340 50 346 64 360 70 346 76 340 90 334 76 320 70 334 64Z" fill="#b8f34f" />
           <path d="M72 238v18M63 247h18" strokeWidth="2.5" />
         </svg>
@@ -195,16 +195,16 @@ function AjakanBertanya() {
         <div>
           <h2 className="text-3xl font-bold">Ragu dengan pesan atau file yang kamu terima?</h2>
           <p className="mt-3 max-w-2xl text-sm text-ink/65">
-            Jangan terburu-buru klik tautan atau mentransfer dana. Tanyakan indikasi penipuannya ke CakCek kami, tanpa perlu login.
+            Jangan terburu-buru klik tautan atau mentransfer dana. Tanyakan indikasi penipuannya ke AI Assistant kami, tanpa perlu login.
           </p>
           <Link to="/ai-assistant" className="btn btn-dark mt-6 px-5 py-3">
             Tanya CakCek
           </Link>
         </div>
-        <svg viewBox="0 0 120 120" className="size-28 shrink-0" fill="none" stroke="#14141f" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+        <svg viewBox="0 0 120 120" className="size-28 shrink-0 text-ink" fill="none" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
           <circle cx="60" cy="60" r="44" />
           <path d="M60 22 68 52 98 60 68 68 60 98 52 68 22 60 52 52Z" fill="#b8f34f" />
-          <circle cx="102" cy="28" r="6" fill="#14141f" />
+          <circle cx="102" cy="28" r="6" fill="currentColor" />
         </svg>
       </div>
     </section>

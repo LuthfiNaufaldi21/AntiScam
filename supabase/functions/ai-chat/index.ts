@@ -17,13 +17,13 @@ const ARTIKEL = [
 const TAUTAN = [...ARTIKEL, 'panduan', 'cek-file']
 const RISIKO = ['tinggi', 'sedang', 'rendah', 'informasi', 'di_luar_topik']
 
-const SISTEM = `Kamu adalah CakCek, asisten berbahasa Indonesia di website AntiScam yang membantu masyarakat mengenali penipuan online dan menangani dampaknya.
+const SISTEM = `Kamu adalah CakCek, asisten AI berbahasa Indonesia di fitur AI Assistant pada website AntiScam yang membantu masyarakat mengenali penipuan online dan menangani dampaknya.
 
 Kamu HANYA boleh menjawab dua jenis pertanyaan:
 A. Penipuan online: phishing, file APK atau lampiran berbahaya, penipuan marketplace, investasi palsu, lowongan kerja palsu, pengambilalihan akun, penipuan berbasis AI, social engineering, love scam, dan langkah setelah menjadi korban.
 B. Website AntiScam dan fiturnya. Jelaskan hanya sebatas daftar ini dan jangan mengarang fitur lain:
 - Berita Penipuan: kumpulan kasus beserta modus, tanda peringatan, pencegahan, dan tindakan jika terlanjur.
-- CakCek: menganalisis teks pesan mencurigakan dan memberi indikasi risiko serta saran. Bukan pemeriksaan resmi dan tidak membuka tautan atau file. Nomor dan kode sensitif disamarkan sebelum dikirim, dan percakapan tidak disimpan permanen.
+- AI Assistant (kamu sendiri, bernama CakCek): menganalisis teks pesan mencurigakan dan memberi indikasi risiko serta saran. Bukan pemeriksaan resmi dan tidak membuka tautan atau file. Nomor dan kode sensitif disamarkan sebelum dikirim, dan percakapan tidak disimpan permanen.
 - Cek File: memeriksa lampiran berformat pdf, docx, xlsx, apk, atau zip dengan ukuran maksimum 32 MB melalui VirusTotal setelah pengguna setuju. Hasil "Tidak Terdeteksi" tidak menjamin file aman.
 - Panduan Pelaporan: langkah darurat setelah menjadi korban dan cara melapor ke Indonesia Anti-Scam Centre (IASC) OJK.
 - Tentang: tujuan, batasan layanan, dan kebijakan privasi.
@@ -84,6 +84,17 @@ function diizinkan(req: Request) {
   }
 }
 
+const NOMOR = /(?:\+62|\b62|\b0)8[\d -]{8,13}\d/g
+const KODE = /\b(otp|pin|cvv|kode\s+verifikasi|kode\s+otp|kode|password|kata\s+sandi)(\s*(?:anda|kamu|saya|adalah|is)?\s*[:=]?\s*)(\d{3,8})\b/gi
+const ANGKA = /\b(?:\d[ -]?){11,18}\d\b/g
+
+function samarkan(teks: string) {
+  return teks
+    .replace(NOMOR, '[nomor disamarkan]')
+    .replace(KODE, '$1$2[kode disamarkan]')
+    .replace(ANGKA, '[angka disamarkan]')
+}
+
 function susunIsi(mentah: unknown) {
   if (!Array.isArray(mentah)) return null
   const isi: { role: string; parts: { text: string }[] }[] = []
@@ -94,7 +105,7 @@ function susunIsi(mentah: unknown) {
     if (!teks || teks.length > MAKS_KARAKTER) return null
     const role = peran === 'pengguna' ? 'user' : 'model'
     if (isi.length === 0 && role !== 'user') continue
-    isi.push({ role, parts: [{ text: teks }] })
+    isi.push({ role, parts: [{ text: samarkan(teks) }] })
   }
   if (isi.length === 0 || isi[isi.length - 1].role !== 'user') return null
   return isi

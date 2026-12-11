@@ -10,16 +10,16 @@ const fitur = [
     isi: 'Menghitung sidik jari file di perangkat dan mencocokkannya dengan VirusTotal. Jika belum dikenal, isi file dikirim ke VirusTotal setelah Anda menyetujui pemeriksaan. Hasil pemindai dapat keliru atau belum mengenali ancaman baru; hasil “Tidak Terdeteksi” bukan jaminan aman.',
   },
   {
-    judul: 'CakCek',
-    isi: 'Menganalisis teks pesan dan memberi indikasi risiko serta saran awal. Teks dikirim ke layanan AI untuk diproses; sebagian format umum nomor telepon dan kode mungkin disamarkan otomatis. Penyaringan otomatis tidak selalu mengenali semua data sensitif. CakCek tidak membuka tautan atau memeriksa file.',
+    judul: 'AI Assistant',
+    isi: 'Menganalisis teks pesan dan memberi indikasi risiko serta saran awal. Teks dikirim ke Google Gemini untuk diproses; sebagian format umum nomor telepon dan kode disamarkan otomatis sebelum dikirim. Penyaringan otomatis tidak selalu mengenali semua data sensitif. AI Assistant tidak membuka tautan atau memeriksa file.',
   },
 ]
 
 const privasi = [
   'Berita dapat dibaca tanpa mengirim isi berita yang Anda buka sebagai data pribadi ke fitur pemeriksaan.',
-  'Saat memakai CakCek, teks percakapan ditangani sementara di halaman dan dikirim ke layanan AI. AntiScam tidak menyimpan percakapan secara permanen; kebijakan penyimpanan layanan pihak ketiga dapat berbeda dan berada di luar kendali AntiScam.',
+  'Saat memakai AI Assistant, teks percakapan ditangani sementara di halaman dan dikirim melalui server AntiScam ke Google Gemini versi gratis. AntiScam tidak menyimpan percakapan secara permanen. Menurut ketentuan layanan gratis tersebut, Google dapat memakai isi permintaan dan jawaban untuk meningkatkan produknya, dan pengulas manusia dapat membacanya. Penyimpanan oleh Google berada di luar kendali AntiScam.',
   'Saat memakai Cek File, sidik jari file dikirim untuk pencarian. Jika file belum dikenal dan Anda menyetujui pemeriksaan, seluruh isi file dikirim ke VirusTotal. AntiScam tidak menyimpan file atau mengirim nama asli file. VirusTotal dapat membagikan file yang diunggah kepada mitra keamanan dan pelanggan layanannya sesuai kebijakannya.',
-  'Jangan kirim kata sandi, OTP, PIN, nomor rekening, data kartu, identitas, atau dokumen pribadi. Jangan unggah file yang memuat informasi pribadi atau rahasia. Hapus atau samarkan sendiri informasi tersebut sebelum memakai CakCek; penyamaran otomatis tidak dijamin lengkap.',
+  'Jangan kirim kata sandi, OTP, PIN, nomor rekening, data kartu, identitas, atau dokumen pribadi. Jangan unggah file yang memuat informasi pribadi atau rahasia. Hapus atau samarkan sendiri informasi tersebut sebelum memakai AI Assistant; penyamaran otomatis tidak dijamin lengkap.',
 ]
 
 export default function Tentang() {
@@ -58,7 +58,7 @@ export default function Tentang() {
           {privasi.map((isi) => <li key={isi}>{isi}</li>)}
         </ul>
         <p className="mt-4 text-sm leading-relaxed">
-          AntiScam tidak menetapkan periode penyimpanan data pada layanan AI atau VirusTotal. Untuk rincian retensi data yang diproses layanan tersebut, periksa kebijakan privasi masing-masing penyedia sebelum mengirim teks atau file.
+          AntiScam tidak menetapkan periode penyimpanan data pada Google Gemini atau VirusTotal. Untuk rincian retensi data yang diproses layanan tersebut, periksa kebijakan privasi masing-masing penyedia sebelum mengirim teks atau file.
         </p>
       </section>
 

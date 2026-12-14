@@ -41,7 +41,7 @@ export default function Berita() {
     <div className="mx-auto max-w-6xl px-4 py-8 md:py-12">
       <h1 className="inline-block rounded-md bg-lime px-2 text-2xl font-bold md:text-3xl">Berita Penipuan Online</h1>
       <p className="mt-3 max-w-xl text-sm text-ink/70">
-        Kumpulan kasus penipuan digital terverifikasi di Indonesia beserta penjelasan modus, tanda peringatan, dan langkah pencegahannya.
+        Ringkasan kasus dan imbauan penipuan digital di Indonesia dari instansi resmi dan media nasional, lengkap dengan tautan artikel aslinya, tanda peringatan, dan langkah pencegahan.
       </p>
 
       {sorotan && (

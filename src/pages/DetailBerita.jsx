@@ -53,9 +53,9 @@ export default function DetailBerita() {
           <span className="chip">{item.kategori}</span>
           <span>Dipublikasikan: {formatTanggal(item.tanggal, true)}</span>
           <span>
-            · Sumber asli:{' '}
+            · {item.sumber} ·{' '}
             <a href={item.sumberUrl} target="_blank" rel="noopener noreferrer" className="font-semibold underline">
-              {item.sumber}
+              {item.sumberJudul ?? item.sumber}
             </a>
           </span>
         </p>
